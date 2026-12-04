@@ -9,7 +9,9 @@ class Utils {
      * if b is greater than a, or equal to zero if a is equal to b.
      */
     public static sortByIndex(a: CellData, b: CellData): number {
-        return (a?.index ?? 0) - (b?.index ?? 0);
+        const aIndex: number = a?.index ?? 0;
+        const bIndex: number = b?.index ?? 0;
+        return aIndex - bIndex;
     }
 
     /**

@@ -2,17 +2,23 @@ import Random from './random';
 
 export class Preboard extends Array<Array<number>> {
 
+    public cols: number;
+    public rows: number;
+    public density: number = 1 / 6;
     [key: number]: Array<number>;
 
     constructor(
-        public cols: number,
-        public rows: number,
-        public density: number = 1 / 6
+        cols: number,
+        rows: number,
+        density: number = 1 / 6
     ) {
         const cells = Array.from({ length: rows }, () =>
             Array.from({ length: cols }, () => 0)
         );
         super(...cells);
+        this.cols = cols;
+        this.rows = rows;
+        this.density = density;
         if (density <= 0 || density >= 1) {
             throw new Error(
                 `Density must be between 0 and 1 (exclusive). Received: ${density}`

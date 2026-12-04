@@ -3,9 +3,11 @@ import { CellData } from "./cell";
 
 export class ShowCellEvent extends Event {
     public cell: CellData;
+        public board: Board;
+        public index: number;
     constructor(
-        public board: Board,
-        public index: number
+        board: Board,
+        index: number
     ) {
         super("showCell");
         this.board = board;
@@ -24,12 +26,18 @@ export class ShowCellEvent extends Event {
 }
 
 export class ShowCellsAroundEvent extends ShowCellEvent {
+    public board: Board;
+        public index: number;
+        public originalIndex: number;
     constructor(
-        public board: Board,
-        public index: number,
-        public originalIndex: number
+        board: Board, 
+        index: number, 
+        originalIndex: number
     ) {
         super(board, index);
+        this.board = board;
+        this.index = index;
+        this.originalIndex = originalIndex;
     }
     public dispatch(): void {
         this.board.showCellsAround(new ShowCellsAroundEvent(this.board, this.index, this.originalIndex));

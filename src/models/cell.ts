@@ -12,14 +12,28 @@ export interface CellProps {
 }
 
 export class CellData {
+    row: number;
+    col: number;
+    index: number;
+    value: number;
+    isMine: boolean = false;
+    hidden: boolean = true;
+    flagged: boolean = false;
     constructor(
-        public row: number,
-        public col: number,
-        public index: number,
-        public value: number,
-        public isMine: boolean = false,
-        public hidden: boolean = true,
-        public flagged: boolean = false
-    ) {}
-    [key: string]: number | boolean;
+        row: number,
+        col: number,
+        index: number,
+        value: number,
+        isMine: boolean = false,
+        hidden: boolean = true,
+        flagged: boolean = false
+    ) {
+        this.row = row;
+        this.col = col;
+        this.index = index;
+        this.value = value;
+        this.isMine = isMine;
+        this.hidden = hidden;
+        this.flagged = flagged;
+    }
 }

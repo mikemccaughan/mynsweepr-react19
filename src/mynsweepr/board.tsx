@@ -1,5 +1,6 @@
 import React from "react";
-import { BoardProps } from "../models/board";
+import { JSX } from "react/jsx-runtime";
+import { type BoardProps } from "../models/board";
 import Cell from "./cell";
 import "./board.css";
 
@@ -32,6 +33,6 @@ export function Board(props: BoardProps) {
             )
         }
       </div>
-    );
+    ) as JSX.Element;
 }
 

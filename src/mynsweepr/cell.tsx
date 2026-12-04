@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./cell.css";
-import { CellProps } from "../models/cell";
+import { type CellProps } from "../models/cell";
 import { ShowCellEvent, ShowCellsAroundEvent } from "../models/events";
 import { TokenList } from "../models/tokenlist";
 
